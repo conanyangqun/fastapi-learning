@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Header, Cookie, Depends, FastAPI
+from fastapi import Header, Cookie, Depends, FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -80,4 +80,27 @@ async def read_items4():
 # app = FastAPI(dependencies=[Depends(verify_token), Depends(verify_key)])
 
 # 带yield的依赖
-# 见原文
+
+class InternalError(Exception):
+    pass
+
+async def get_username():
+    try:
+        yield "Rick"
+    except InternalError as e:
+        print("Internal Error")
+        raise
+
+@app.get("/items/{item_id}")
+async def read_items(item_id: str, username: Annotated[str, Depends(get_username)]):
+    if item_id == "portal-gun":
+	    raise InternalError(
+            f"The portal gun is too dangerous to be owner by {username}"
+        )
+    
+    if item_id != "plumbus":
+        raise HTTPException(
+            status_code=404, detail="Item not found, there's only a plumbs here."
+        )
+
+    return item_id
