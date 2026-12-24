@@ -15,12 +15,12 @@ class Item(BaseModel):
     tags: list[str] | None = None
 
 # 注释返回类型
-@app.post("/items/")
+@app.post("/items")
 async def create_item(item: Item) -> Item:
     return item
 
 # 响应模型
-@app.post("/items2/", response_model=Item)
+@app.post("/items2", response_model=Item)
 async def create_item(item: Item) -> Any:
     return item
 
@@ -56,7 +56,7 @@ class Item2(BaseModel):
     name: str
     description: str | None = None
     price: float
-    tax: float  = 10.5
+    tax: float = 10.5
     tags: list[str] = []
 
 items = {
