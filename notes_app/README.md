@@ -6,7 +6,7 @@
 
 存储用内存dict，不要提前引入SQLAlchemy。
 
-9个接口如下：
+接口如下：
 
 ```
 POST /auth/register # 注册
@@ -25,7 +25,7 @@ POST /notes/<node_id>/archive # 用后台任务模拟后台归档
 实现1个中间件，打印每个请求处理的时间。
 
 验收清单：
-- `/docs`下自动生成OpenAPI文档的9个接口，每个schema字段有类型和约束。
+- `/docs`下自动生成OpenAPI文档的接口，每个schema字段有类型和约束。
 - 未带JWT访问`/notes`返回401，带有效token只能看到自己的笔记。
 - 传非法数据时返回422，错误信息可定位到字段。
 - `curl -N`或浏览器访问`/notes/export/stream`时，观察到笔记逐条吐出。
